@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #1E2F2A; --ink-66: rgba(30,47,42,0.66); --ink-42: rgba(30,47,42,0.42);
+    --meadow: #4F7B5E; --ground: #F4F8F5; --sky: #A9D3F0; --wash-pink: #F0C8D6; --wash-green: #C9E8B8; --lavender: #E4D8EC;
+    --font: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif; --max: 1180px; --r: 28px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--meadow); text-decoration: none; }
+  a:hover { color: var(--ink); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; width: 100%; }
+  @media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+  .ambient { position: fixed; inset: 0; z-index: -2; background: var(--ground); overflow: hidden; pointer-events: none; }
+  .ambient i { position: absolute; border-radius: 50%; opacity: 0.9; background: radial-gradient(circle, var(--c) 0%, var(--c) 30%, transparent 70%); }
+  .ambient .a1 { --c: var(--sky); width: 900px; height: 900px; top: -300px; left: -220px; }
+  .ambient .a2 { --c: var(--wash-pink); width: 760px; height: 760px; top: 24vh; right: -260px; }
+  .ambient .a3 { --c: var(--wash-green); width: 820px; height: 820px; bottom: -320px; left: 10vw; }
+  .ambient .a4 { --c: var(--lavender); width: 560px; height: 560px; top: 52vh; left: 34vw; }
+
+  .glass { position: relative; isolation: isolate; border-radius: var(--r);
+    background: linear-gradient(135deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.30) 55%, rgba(255,255,255,0.42) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.62);
+    box-shadow: 0 30px 80px rgba(30,47,42,0.14), 0 2px 6px rgba(30,47,42,0.05), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.30), inset 0 0 36px rgba(255,255,255,0.30); }
+  .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: linear-gradient(118deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.22) 26%, rgba(255,255,255,0) 48%, rgba(255,255,255,0.10) 76%, rgba(255,255,255,0.34) 100%); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; color: #fff;
+    background: linear-gradient(180deg, rgba(95,145,112,0.92), rgba(72,116,88,0.92)); border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 14px 34px rgba(79,123,94,0.30), inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -3px 8px rgba(0,0,0,0.12); }
+  .btn:hover { color: #fff; }
+
+  .navwrap { position: sticky; top: 14px; z-index: 20; padding-top: 18px; }
+  .nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 8px 8px 8px 22px; border-radius: 999px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 20px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+  .brand img { width: 18px; height: 20px; object-fit: contain; }
+  .nav .right { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .nav .right a.plain { font-size: 14px; font-weight: 500; color: var(--ink-66); padding: 8px 14px; border-radius: 999px; }
+  .nav .right a.plain:hover { color: var(--ink); background: rgba(255,255,255,0.5); }
+  @media (max-width: 640px) { .nav .right a.plain { display: none; } .nav .right { justify-content: flex-end; } }
+
+  main { flex: 1; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--meadow); }
+  .head { padding: 88px 0 28px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+  .updated { font-size: 13px; color: var(--ink-42); }
+  .summary { max-width: 760px; padding: 22px 26px; font-size: 16px; line-height: 1.6; }
+  .summary b { font-weight: 600; }
+
+  .doc { max-width: 760px; padding: 24px 0 40px; }
+  .doc h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  .doc h3 { margin: 24px 0 6px; font-size: 17px; font-weight: 600; }
+  .doc p { margin: 0 0 12px; color: var(--ink); }
+  .doc p.note { color: var(--ink-66); }
+  .doc ul { margin: 0 0 14px; padding-left: 22px; }
+  .doc li { margin: 4px 0; }
+  .doc .callout { margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--meadow); background: rgba(255,255,255,0.55); border-radius: 0 14px 14px 0; }
+  .doc dl { margin: 8px 0 14px; display: grid; grid-template-columns: 150px 1fr; gap: 10px 20px; }
+  .doc dt { font-weight: 600; }
+  .doc dd { margin: 0; color: var(--ink-66); }
+  .doc dd ul { margin: 6px 0 8px; }
+  @media (max-width: 560px) { .doc dl { grid-template-columns: 1fr; gap: 2px 0; } .doc dd { margin-bottom: 10px; } }
+
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-66); }
+  .back:hover { color: var(--ink); }
+  footer { margin-top: auto; padding: 36px 0 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-42); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  footer a { color: var(--ink-66); }
+  footer a:hover { color: var(--ink); }
+  footer .disclaimer { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-66); }
+  .doc mark.todo { background: #FFE58A; color: var(--ink); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+
+<div class="wrap">
+  <div class="navwrap">
+    <nav class="nav glass" aria-label="Site">
+      <a class="brand" href="index.html"><img src="assets/gem.webp" alt="">reliu</a>
+      <div class="right">
+        <a class="plain" href="index.html#assess">Assessment</a>
+        <a class="plain" href="index.html#daily">Daily</a>
+        <a class="plain" href="index.html#about">About</a>
+        <a class="plain" href="index.html#doctor">For doctors</a>
+        <a class="plain" href="index.html#plans">Plans</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="head">
+    <span class="label">Legal</span>
+    <h1>Terms of Use</h1>
+    <span class="updated">Last updated: December 1, 2026</span>
+  </div>
+
+  <div class="summary glass">
+    <b>In short:</b> Reliu gives you small daily health habits. It is not medical advice, so check with your doctor before big changes. Premium is bought and canceled through Apple. Be kind on Friends: we remove content and accounts that break the rules. Your data is covered by our <a href="privacy.html">Privacy Policy</a>.
+  </div>
+
+  <div class="doc">
+    <p>These terms are an agreement between you and Reliu LLC, a Delaware company ("Reliu", "we", "us"). They cover the Reliu app and the website reliu.ai. By using either one, you agree to these terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, please do not use Reliu.</p>
+    <div class="callout"><p><b>Not medical advice.</b> Reliu is a wellness app. It gives general information, not medical advice, diagnosis or treatment. In an emergency, call 911 or your local emergency number.</p></div>
+
+    <h2>Who can use Reliu</h2>
+    <p>You must be 13 or older. If you are under 18, or under the age where you live at which you can agree to this on your own, a parent or guardian must agree to these terms for you.</p>
+
+    <h2>Your health comes first</h2>
+    <ul>
+      <li>Talk to your doctor before you start a habit if you are pregnant, have a health condition, take medicine, or are new to exercise, heat, cold or changes in what you eat.</li>
+      <li>If you drink alcohol heavily every day, stopping all at once can be dangerous. Talk to a doctor first.</li>
+      <li>Stop any habit that hurts or makes you feel unwell.</li>
+      <li>Numbers from studies, like years of healthy life, are averages from groups of people. They are not a promise about you.</li>
+      <li>Lab summaries can be wrong. Check each value against your report, and ask your doctor what your results mean.</li>
+    </ul>
+    <p>You choose which habits to do and how. You are responsible for those choices.</p>
+
+    <h2>Your account</h2>
+    <p>Give true information, keep your sign-in safe, and use one account for one person. Tell us right away if someone else gets into your account. You are responsible for what happens in your account.</p>
+
+    <h2>Premium, free trials and refunds</h2>
+    <ul>
+      <li>You buy Premium through Apple. The price and length are shown before you buy.</li>
+      <li>A free trial turns into a paid plan when it ends, unless you cancel at least 24 hours before.</li>
+      <li>Premium renews on its own until you cancel. Cancel at least 24 hours before it renews in iPhone Settings: tap your name, then Subscriptions.</li>
+      <li>Apple handles payments and refunds. To ask for a refund, go to <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+      <li>If the price changes, Apple tells you before you pay the new price.</li>
+      <li>Deleting your Reliu account does not cancel Premium. Cancel it with Apple.</li>
+    </ul>
+
+    <h2>Gems, items and rewards</h2>
+    <p>Gems, chests, items and your companion's room are part of the game inside Reliu. They have no money value. You cannot buy, sell, trade or cash them out. We may change how they work, and we may reset them, for example when a test version ends.</p>
+
+    <h2>Friends and what you share</h2>
+    <p>You own the photos, captions, names and messages you add. You let us store them and show them to the people you choose, only so we can run Reliu.</p>
+    <p>We have zero tolerance for harmful content or abusive people. Do not post or send:</p>
+    <ul>
+      <li>nudity or sexual content</li>
+      <li>hate, threats, bullying or harassment</li>
+      <li>other people's photos or private details without their OK</li>
+      <li>anything illegal, violent or meant to deceive</li>
+      <li>spam, or anything pretending to be someone else</li>
+    </ul>
+    <p>You can report a person and block anyone in the app. We aim to act on reports within 24 hours. We may remove content and close accounts that break these rules.</p>
+
+    <h2>Lab reports and health data you add</h2>
+    <p>Only add lab reports that are yours, or that you have the right to share. What we do with them is in our <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2>AI</h2>
+    <p>If you allow it, OpenAI reads the text of your lab reports and words some notes you see. AI can make mistakes. Check what it says against your report, and talk to your doctor about your results. If you do not allow it, Reliu uses its own rules.</p>
+
+    <h2>Other services</h2>
+    <p>Apple Health, WHOOP, Oura and Sign in with Apple have their own terms. We are not responsible for them or for the data they send us.</p>
+
+    <h2>What belongs to us</h2>
+    <p>The app, the habits and research notes, the art, the companion, and the Reliu name and gem belong to Reliu. We give you a personal license to use the app on Apple devices you own or control, as Apple's rules allow. You may not copy, sell or rent the app, take it apart, copy its content in bulk, or use it to harm Reliu or other people.</p>
+    <p>If you send us ideas or feedback, we may use them without owing you anything.</p>
+
+    <h2>Ending</h2>
+    <p>You can delete your account any time: Settings, then Delete account. We may pause or close an account that breaks these terms or puts other people at risk.</p>
+
+    <h2>Changes</h2>
+    <p>We may change or remove features. If we change these terms, we post the new version here with a new date. If a change is big, we also tell you in the app. Using Reliu after that means you agree to the new terms.</p>
+
+    <h2>No guarantees</h2>
+    <p>We work hard on Reliu, but we provide it "as is". We do not promise any health result, that the app will always work, or that everything in it is free of errors.</p>
+
+    <h2>Limits on our liability</h2>
+    <p>As far as the law allows, Reliu is not responsible for indirect or unexpected losses, such as lost data or lost profits. Our total responsibility to you is limited to the greater of what you paid us in the last 12 months or $50.</p>
+    <p>Nothing in these terms limits responsibility that the law does not let us limit, such as for death or injury caused by our negligence, or for fraud.</p>
+
+    <h2>Which law applies</h2>
+    <p>These terms are governed by the laws of the State of Delaware, USA. Disputes go to the courts in Delaware. If you live in the EU, the UK or another place whose consumer laws protect you, you keep those protections and can also go to your local courts.</p>
+
+    <h2>Apple</h2>
+    <ul>
+      <li>These terms are between you and Reliu, not Apple. Reliu, not Apple, is responsible for the app and its content.</li>
+      <li>Apple has no duty to support or maintain the app.</li>
+      <li>If the app does not work as promised, you can tell Apple, and Apple will refund what you paid for the app, if anything. Apple has no other duty about any promise for the app.</li>
+      <li>Reliu, not Apple, handles any claim about the app, including product claims, claims that it breaks a law, consumer protection claims, and claims that it uses someone else's rights without permission.</li>
+      <li>You confirm that you are not in a country under a U.S. embargo, and not on a U.S. government list of people barred from doing business with the U.S.</li>
+      <li>Apple and its subsidiaries can enforce these terms against you.</li>
+    </ul>
+
+    <h2>Contact us</h2>
+    <p>Reliu LLC<br>900 Uniqema Blvd, New Castle, DE<br>Phone: <a href="tel:+16098282255">(609) 828-2255</a><br>Email: <a href="mailto:rebecca@reliuhealth.com">rebecca@reliuhealth.com</a></p>
+
+    <a class="back" href="index.html" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</a>
+  </div>
+</div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <a class="brand" href="index.html"><img src="assets/gem.webp" alt="">reliu</a>
+    <div class="links"><a href="team.html">Team</a><a href="mailto:rebecca@reliuhealth.com">Contact</a><a href="https://www.linkedin.com/company/reliu/" target="_blank" rel="noopener">LinkedIn</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="health-data.html">Health data</a></div>
+  </footer>
+</div>
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+  window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
+  (function () { var m = /[?&]r=(\d+)/.exec(location.search); var b = document.getElementById('back'); if (m) { b.href = 'index.html?r=' + m[1]; } })();
+</script>
+</body>
+</html>

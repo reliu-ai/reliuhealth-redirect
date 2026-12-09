@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #1E2F2A; --ink-66: rgba(30,47,42,0.66); --ink-42: rgba(30,47,42,0.42);
+    --meadow: #4F7B5E; --ground: #F4F8F5; --sky: #A9D3F0; --wash-pink: #F0C8D6; --wash-green: #C9E8B8; --lavender: #E4D8EC;
+    --font: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif; --max: 1180px; --r: 28px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--meadow); text-decoration: none; }
+  a:hover { color: var(--ink); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; width: 100%; }
+  @media (max-width: 640px) { .wrap { padding: 0 18px; } }
+
+  .ambient { position: fixed; inset: 0; z-index: -2; background: var(--ground); overflow: hidden; pointer-events: none; }
+  .ambient i { position: absolute; border-radius: 50%; opacity: 0.9; background: radial-gradient(circle, var(--c) 0%, var(--c) 30%, transparent 70%); }
+  .ambient .a1 { --c: var(--sky); width: 900px; height: 900px; top: -300px; left: -220px; }
+  .ambient .a2 { --c: var(--wash-pink); width: 760px; height: 760px; top: 24vh; right: -260px; }
+  .ambient .a3 { --c: var(--wash-green); width: 820px; height: 820px; bottom: -320px; left: 10vw; }
+  .ambient .a4 { --c: var(--lavender); width: 560px; height: 560px; top: 52vh; left: 34vw; }
+
+  .glass { position: relative; isolation: isolate; border-radius: var(--r);
+    background: linear-gradient(135deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.30) 55%, rgba(255,255,255,0.42) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,0.62);
+    box-shadow: 0 30px 80px rgba(30,47,42,0.14), 0 2px 6px rgba(30,47,42,0.05), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.30), inset 0 0 36px rgba(255,255,255,0.30); }
+  .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: linear-gradient(118deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.22) 26%, rgba(255,255,255,0) 48%, rgba(255,255,255,0.10) 76%, rgba(255,255,255,0.34) 100%); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14px; white-space: nowrap; color: #fff;
+    background: linear-gradient(180deg, rgba(95,145,112,0.92), rgba(72,116,88,0.92)); border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 14px 34px rgba(79,123,94,0.30), inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -3px 8px rgba(0,0,0,0.12); }
+  .btn:hover { color: #fff; }
+
+  .navwrap { position: sticky; top: 14px; z-index: 20; padding-top: 18px; }
+  .nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 8px 8px 8px 22px; border-radius: 999px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 20px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+  .brand img { width: 18px; height: 20px; object-fit: contain; }
+  .nav .right { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .nav .right a.plain { font-size: 14px; font-weight: 500; color: var(--ink-66); padding: 8px 14px; border-radius: 999px; }
+  .nav .right a.plain:hover { color: var(--ink); background: rgba(255,255,255,0.5); }
+  @media (max-width: 640px) { .nav .right a.plain { display: none; } .nav .right { justify-content: flex-end; } }
+
+  main { flex: 1; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--meadow); }
+  .head { padding: 88px 0 28px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+  .updated { font-size: 13px; color: var(--ink-42); }
+  .summary { max-width: 760px; padding: 22px 26px; font-size: 16px; line-height: 1.6; }
+  .summary b { font-weight: 600; }
+
+  .doc { max-width: 760px; padding: 24px 0 40px; }
+  .doc h2 { margin: 44px 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  .doc h3 { margin: 24px 0 6px; font-size: 17px; font-weight: 600; }
+  .doc p { margin: 0 0 12px; color: var(--ink); }
+  .doc p.note { color: var(--ink-66); }
+  .doc ul { margin: 0 0 14px; padding-left: 22px; }
+  .doc li { margin: 4px 0; }
+  .doc .callout { margin: 16px 0; padding: 14px 18px; border-left: 3px solid var(--meadow); background: rgba(255,255,255,0.55); border-radius: 0 14px 14px 0; }
+  .doc dl { margin: 8px 0 14px; display: grid; grid-template-columns: 150px 1fr; gap: 10px 20px; }
+  .doc dt { font-weight: 600; }
+  .doc dd { margin: 0; color: var(--ink-66); }
+  .doc dd ul { margin: 6px 0 8px; }
+  @media (max-width: 560px) { .doc dl { grid-template-columns: 1fr; gap: 2px 0; } .doc dd { margin-bottom: 10px; } }
+
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-66); }
+  .back:hover { color: var(--ink); }
+  footer { margin-top: auto; padding: 36px 0 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-42); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  footer a { color: var(--ink-66); }
+  footer a:hover { color: var(--ink); }
+  footer .disclaimer { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-66); }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+
+<div class="wrap">
+  <div class="navwrap">
+    <nav class="nav glass" aria-label="Site">
+      <a class="brand" href="index.html"><img src="assets/gem.webp" alt="">reliu</a>
+      <div class="right">
+        <a class="plain" href="index.html#assess">Assessment</a>
+        <a class="plain" href="index.html#daily">Daily</a>
+        <a class="plain" href="index.html#about">About</a>
+        <a class="plain" href="index.html#doctor">For doctors</a>
+        <a class="plain" href="index.html#plans">Plans</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="head">
+    <span class="label">Legal</span>
+    <h1>Privacy Policy</h1>
+    <span class="updated">Last updated: December 1, 2026</span>
+  </div>
+
+  <div class="summary glass">
+    <b>In short:</b> Reliu is an iPhone and iPad app that gives you small daily health habits. We store your account, your answers, your check-ins and any health data you add with our backend provider, Supabase. Proof photos you take are uploaded, and your friends can see them unless you pick Just me. Only if you allow it do lab report text and some health numbers go to OpenAI, which reads reports and words some of the text you see. Only if you allow tracking do Meta and RevenueCat get anything to measure our ads. We never use your health data for ads, and we do not sell your data.
+  </div>
+
+  <div class="doc">
+    <p>Reliu LLC ("Reliu", "we", "us") makes the Reliu app and the website reliu.ai. This policy explains what we collect, why, who receives it, and how to delete it. It covers the app, the website and the waitlist.</p>
+    <p>Reliu is for people 13 and older.</p>
+    <div class="callout"><p><b>Not medical advice.</b> Reliu is a wellness app. It gives general information, not medical advice, diagnosis or treatment. Talk to your doctor before changing your diet, exercise, or medication.</p></div>
+
+    <h2>What we collect in the app</h2>
+
+    <h3>Your account</h3>
+    <p>When you sign in with Apple, we get your email address. Apple may give us a private relay address instead of your real one. If you sign in with an email and password, we store that email. We also store the name, username and companion name you choose, your time zone, and an account ID we create.</p>
+
+    <h3>Your setup answers</h3>
+    <p>During setup you answer questions about your birthday, sex, sleep, food, how active you are, workouts, alcohol, smoking or vaping, stress, what matters most to you, and where you heard about Reliu. Some of these answers are sensitive, like how much you drink. We use them to pick and adjust your habits.</p>
+
+    <h3>Habits and check-ins</h3>
+    <p>We store the habits in your plan, your daily quests, what you finish or skip, your streaks, gems, items, companion and room, and the proof you give for a task: a timer, a count, a bedtime, a note or a photo. We also store your answers to short check-in questions, like how you are feeling.</p>
+
+    <h3>Proof photos</h3>
+    <p>If you take a proof photo, we upload it, with a smaller copy, to our storage at Supabase. You choose who sees your photos in Settings, under Who sees what. With Friends (the setting you start with), friends you have accepted can see your photos, with the caption and the habit name. With Just me, only you can, and it also hides the photos you already took. If you switch back to Friends, only photos you take after that go to your friends. Photos you hid stay hidden. You can delete a photo from your gallery at any time.</p>
+
+    <h3>Apple Health</h3>
+    <p>If you connect Apple Health, Reliu reads: steps, exercise minutes, active energy, walking and running distance, workouts, sleep, resting heart rate, heart rate variability, heart rate recovery, VO2 max, weight, lean body mass, body fat percentage and blood pressure. Reliu never writes to Apple Health. We send the values Reliu uses to our server, such as daily step totals, sleep times and workouts. You can turn off access at any time in iPhone Settings, under Privacy &amp; Security, then Health.</p>
+
+    <h3>WHOOP and Oura</h3>
+    <p>If you connect WHOOP or Oura, we receive the data you approve on their screen: sleep, recovery or readiness, activity, workouts, heart rate, and basic profile and body details. We store the connection keys encrypted.</p>
+
+    <h3>Lab reports</h3>
+    <p>If you add a lab report (a photo or a PDF), your phone reads the text itself, using Apple's on-device text recognition. The photo or PDF is not uploaded. The text is sent to our server to find the test names, values and ranges. Before that, Reliu asks whether OpenAI may read it. If you allow it, the text also goes to OpenAI; we try to remove your name and other identifying lines first, but some may get through. If you say no, our server reads it with Reliu's own rules and nothing goes to OpenAI. We store the values you confirm. If you allowed OpenAI, we also send the test names, values and ranges to OpenAI to word the summary of your results. You can change your answer any time in Settings, and delete your lab reports there too. If reading a report fails, we may keep its text for up to 7 days to fix the problem, then delete it.</p>
+
+    <h3>Friends</h3>
+    <p>If you use Friends, other Reliu users can find you by username or first name and see your name, username and companion. Friends you accept can also see your streak, today's quest, your badges, your room and outfit, how far you are on the trail, and your proof photos, except ones you hid with Just me. Habits about drinking or smoking show to friends only as "Private habit". We store your friend list, cheers, blocks, reports, and invite and referral records.</p>
+
+    <h3>Contacts</h3>
+    <p>If you choose to find friends in your contacts, Reliu reads the email addresses and phone numbers in your contacts on your phone. It turns each one into a scrambled code (a SHA-256 hash) and sends only those codes to our server to look for matches. Names never leave your phone, and we do not keep the codes. If you add your own phone number on the Friends tab, we store only its scrambled code, so friends who have your number can find you.</p>
+
+    <h3>Usage and errors</h3>
+    <p>We record how you use the app, such as which screens you open and what you tap, and we record errors. These records are tied to your account and stay in our own database. When something breaks, our team gets an alert in Slack with the kind of error and how often it happened, never your name, account or health data.</p>
+
+    <h3>Notifications</h3>
+    <p>If you turn on notifications, we store your device's push token and send notifications through Apple.</p>
+
+    <h3>Purchases</h3>
+    <p>Apple handles payment, and we never see your card. RevenueCat tells us whether you have Premium. It receives your account ID, your email, and your purchase and trial history.</p>
+
+    <h3>Messages to us</h3>
+    <p>If you send feedback or a message to Rebecca in the app, we store it.</p>
+
+    <h3>Survey and emails from Rebecca</h3>
+    <p>After about a week, the app may ask a few short questions about how Reliu is going. We store your answers. If you say Rebecca may text you, we also store the phone number you give. We may also email you from Rebecca, for example to ask what made you download Reliu or what got in the way. Reply stop and we will not email you again.</p>
+
+    <h2>Why we use your data</h2>
+    <p>The law in some places, such as the EU and the UK, asks us to name the reason for each use:</p>
+    <dl>
+      <dt>Running the app you asked for</dt><dd>Your account, plan, check-ins, gems, friends and Premium.</dd>
+      <dt>Your permission</dt><dd>Your health answers and health data, Apple Health, WHOOP, Oura, lab reports, OpenAI, tracking, contacts, notifications and the newsletter. For health data, we ask for your clear, explicit permission. You can take any permission back at any time. That does not undo what we did before.</dd>
+      <dt>Our legitimate interests</dt><dd>Keeping Reliu safe, fixing errors, learning how the app is used so we can make it better, the survey, and emails from Rebecca. You can object to these.</dd>
+      <dt>Legal duties</dt><dd>What the law requires us to keep or do.</dd>
+    </dl>
+
+    <h2>Who receives your data</h2>
+    <dl>
+      <dt>Supabase</dt><dd>Hosts our database, file storage, sign-in and server code. It holds everything listed above.</dd>
+      <dt>OpenAI</dt><dd>Only if you allow it, on the bloodwork screen or in Settings (you can turn it off there any time), receives:
+        <ul>
+          <li>the text of lab reports you add, and their test names, values and ranges, to read them and word your lab summary</li>
+          <li>short summaries to word some app text, such as your weekly steps or sleep with today's habit name, or your recent check-in days and health averages when Reliu suggests a harder version of a habit</li>
+          <li>only if you agree on the AI screen during setup: your answers, selected Apple Health and WHOOP numbers, lab values and notes, to help build your plan (if you say no, Reliu builds your plan with its own rules)</li>
+        </ul>
+        If you do not allow it, Reliu uses its own rules and sends OpenAI nothing. We do not send your name or email on purpose, but a lab report's text can still contain them. OpenAI does not use what we send to train its models, and keeps it for up to 30 days to check for abuse, unless the law requires longer.</dd>
+      <dt>RevenueCat</dt><dd>Manages subscriptions. Receives your account ID, email and purchase history. Only if you allow tracking, it also receives the install ID that Meta's SDK creates, your device's advertising ID and other device identifiers, and can send trial and purchase events to Meta.</dd>
+      <dt>Meta</dt><dd>Measures our ads. See "Tracking and ads" below.</dd>
+      <dt>Apple</dt><dd>Sign in with Apple, push notifications, App Store payments, and Apple Health on your device.</dd>
+      <dt>WHOOP and Oura</dt><dd>Only if you connect them. They send us the data you approve.</dd>
+      <dt>Resend</dt><dd>Sends our waitlist emails and emails from Rebecca, and keeps our newsletter list. Receives your email, your name and, for the waitlist, your invite code.</dd>
+      <dt>Netlify</dt><dd>Hosts reliu.ai.</dd>
+      <dt>Slack</dt><dd>Our team's error alerts: the kind of error and how often, never your name, account or health data.</dd>
+      <dt>Google Fonts</dt><dd>Serves the fonts on reliu.ai, so your browser connects to Google when a page loads. Google gets your IP address, not your account or health data. The app has its fonts built in.</dd>
+      <dt>Your friends</dt><dd>See what is listed under Friends above.</dd>
+    </dl>
+    <p>We may also share data if the law requires it, or as part of a merger or sale of the company. We do not sell your personal information.</p>
+
+    <h2>Tracking and ads</h2>
+    <p>Reliu includes Meta's (Facebook's) app SDK so we can see which of our ads lead to installs and subscriptions. When you start using the app, iOS asks whether Reliu may track you. Meta's SDK only starts if you allow it.</p>
+    <ul>
+      <li><b>If you allow it,</b> Meta's SDK starts and tells Meta when the app is installed and opened. Meta's SDK and RevenueCat get your device's advertising ID (IDFA) and an ID the SDK creates for this install, and RevenueCat collects other device identifiers. Meta uses them to match our ads to installs and purchases.</li>
+      <li><b>If you say no,</b> Meta's SDK does not start and nothing goes to Meta: no advertising ID, no install or open events, and no trial or purchase events from RevenueCat.</li>
+    </ul>
+    <p>Either way, the app works the same, and we never send Meta your health data, answers, photos or lab results. You can change your choice in iPhone Settings, under Privacy &amp; Security, then Tracking.</p>
+
+    <h2>Health data</h2>
+    <p>Your health data is your health answers, your Apple Health, WHOOP and Oura data, and your lab results. We use it only to run and improve Reliu: to pick and adjust your habits and show your progress. We never use it for advertising or marketing, never send it to Meta, and never sell it.</p>
+    <p>If you live in Washington, Nevada, Connecticut or another U.S. state with a consumer health data law, see our <a href="health-data.html">Consumer Health Data Privacy Policy</a>.</p>
+
+    <h2 id="waitlist">The website and the waitlist</h2>
+    <p>reliu.ai has no ad or analytics trackers.</p>
+    <p>If you join the waitlist, we store your name and email, and any optional answers you give: age range, what matters to you, your health goal, how you heard about us, interest in testing, and phone number. If you join in the app, we also store a random ID for that phone and, if you turn on notifications, its push token, so we can tell you when your invite is ready. Only the Reliu team reads your answers. We use your phone number only to contact you about early access and testing.</p>
+    <p>We send a confirmation email, and later your invite, through Resend. If you check "Send me Reliu updates by email", Resend also keeps you on our newsletter list. You can unsubscribe at any time.</p>
+    <p>Deleting an app account does not remove a waitlist entry. To remove your waitlist entry, email us.</p>
+
+    <h2>Deleting your account</h2>
+    <p>You can delete your account in the app: Settings, then Delete account. You can also email <a href="mailto:rebecca@reliuhealth.com">rebecca@reliuhealth.com</a> from the email on your account, and we will delete it within 30 days.</p>
+    <p>Deleting your account removes your profile, answers, plan, check-ins, proof photos, health, wearable and lab data, friends, referral records and push tokens. We also revoke Reliu's access to your Sign in with Apple and WHOOP accounts, delete any Oura connection, and delete your customer record at RevenueCat.</p>
+    <p>What we keep: a one-way hash of your Apple sign-in ID, so a returning account is not counted as a new referral. We also keep one copy of your setup answers and how you used Reliu (your habits, days done each week, days you opened the app), with nothing that says who you are: no name, email, account, birthday or exact dates, and your age only as a 10-year range. We use it to learn why people stop using Reliu, and we will not try to find out whose it is. Copies in our database provider's backups are removed as those backups expire. Data already sent to OpenAI or Meta is handled under their own policies.</p>
+    <p>Deleting your account does not cancel an App Store subscription. Cancel it in your Apple account settings.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep your data while you have an account, and delete it when you delete your account, as described above. Some things have their own limits:</p>
+    <ul>
+      <li>Text from a lab report we could not read: up to 7 days.</li>
+      <li>What OpenAI receives: up to 30 days on its side.</li>
+      <li>Copies in our database provider's backups: until those backups expire.</li>
+      <li>A waitlist entry: until you ask us to remove it.</li>
+    </ul>
+
+    <h2>Your choices and rights</h2>
+    <p>You choose whether to connect Apple Health, WHOOP or Oura, add lab reports, let OpenAI read them, take photos and who sees them, use Friends, search your contacts, allow tracking, and turn on notifications. You can see and change most of your data in the app. To get a copy of your data, correct it, or delete it, email <a href="mailto:rebecca@reliuhealth.com">rebecca@reliuhealth.com</a>.</p>
+    <p>If you live in the EU or the UK, you can also ask us to send your data to you in a common file format, to limit how we use it, or to stop using it where we rely on our legitimate interests. You can also complain to the data protection authority where you live.</p>
+    <p>Depending on where you live (for example California), you may have more rights. We answer within one month, and we will not treat you differently for using them.</p>
+
+    <h2>Security</h2>
+    <p>Data moves over encrypted connections. Wearable and Sign in with Apple keys are stored encrypted. Database rules limit your data to your own account, apart from what friends can see as described above. No system is perfectly secure.</p>
+
+    <h2>Where your data is processed</h2>
+    <p>Reliu is run from the United States, and our providers process your data in the United States and other countries. If you live in the EU or the UK, your data leaves it. When it does, we rely on the safeguards the law allows, such as the EU's standard contractual clauses in our providers' data terms.</p>
+
+    <h2>Children</h2>
+    <p>Reliu is not for children under 13. The app asks for your birthday and does not let anyone under 13 sign up. If we learn we have data from a child under 13, we delete it.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If we change this policy, we post the new version here with a new date. If a change is big, we may also tell you in the app.</p>
+
+    <h2>Contact us</h2>
+    <p>Reliu LLC, a Delaware company, is responsible for your data.</p>
+    <p>Reliu LLC<br>Email: <a href="mailto:rebecca@reliuhealth.com">rebecca@reliuhealth.com</a></p>
+
+    <a class="back" href="index.html" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</a>
+  </div>
+</div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <a class="brand" href="index.html"><img src="assets/gem.webp" alt="">reliu</a>
+    <div class="links"><a href="team.html">Team</a><a href="mailto:rebecca@reliuhealth.com">Contact</a><a href="https://www.linkedin.com/company/reliu/" target="_blank" rel="noopener">LinkedIn</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="health-data.html">Health data</a></div>
+  </footer>
+</div>
+<script>
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.scrollTo(0, 0);
+  window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
+  (function () { var m = /[?&]r=(\d+)/.exec(location.search); var b = document.getElementById('back'); if (m) { b.href = 'index.html?r=' + m[1]; } })();
+</script>
+</body>
+</html>

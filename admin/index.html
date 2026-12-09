@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Waitlist · Reliu</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap">
+<style>
+  :root { --ink: #1E2F2A; --ink-66: rgba(30,47,42,0.66); --ink-42: rgba(30,47,42,0.42); --line: rgba(30,47,42,0.10); --meadow: #4F7B5E; --ground: #F4F8F5; --sky: #A9D3F0; --wash-pink: #F0C8D6; --wash-green: #C9E8B8; --lavender: #E4D8EC; --font: "Sora", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; font-family: var(--font); font-size: 14px; line-height: 1.45; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; }
+  .ambient { position: fixed; inset: 0; z-index: -2; background: var(--ground); overflow: hidden; pointer-events: none; }
+  .ambient i { position: absolute; border-radius: 50%; opacity: 0.7; background: radial-gradient(circle, var(--c) 0%, var(--c) 30%, transparent 70%); }
+  .ambient .a1 { --c: var(--sky); width: 900px; height: 900px; top: -400px; left: -300px; }
+  .ambient .a2 { --c: var(--wash-pink); width: 700px; height: 700px; top: 30vh; right: -300px; }
+  .ambient .a3 { --c: var(--wash-green); width: 800px; height: 800px; bottom: -400px; left: 20vw; }
+  a { color: var(--meadow); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 18px 60px; }
+  .glass { position: relative; border-radius: 20px; background: linear-gradient(135deg, rgba(255,255,255,0.74), rgba(255,255,255,0.5)); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 20px 60px rgba(30,47,42,0.08), inset 0 1px 0 #fff; }
+  .head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 20px; letter-spacing: -0.035em; color: var(--ink); text-decoration: none; }
+  .brand img { width: 18px; height: 20px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .stat { display: inline-flex; flex-direction: column; min-width: 86px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.9); }
+  .stat b { font-size: 18px; font-weight: 600; line-height: 1.1; }
+  .stat span { font-size: 11px; color: var(--ink-66); letter-spacing: 0.04em; text-transform: uppercase; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 14px; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.8); cursor: pointer; }
+  .chip.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip small { opacity: 0.7; font-weight: 500; }
+  .search { flex: 1; min-width: 180px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); font-weight: 600; font-size: 13px; color: #fff; cursor: pointer; white-space: nowrap; background: linear-gradient(180deg, #5E8B6D, #4F7B5E); box-shadow: 0 8px 20px rgba(79,123,94,0.22), inset 0 1px 0 rgba(255,255,255,0.4); }
+  .btn.quiet { color: var(--ink); background: rgba(255,255,255,0.75); box-shadow: none; border-color: rgba(30,47,42,0.12); }
+  .btn.small { min-height: 30px; padding: 0 10px; font-size: 12px; }
+  .btn[disabled] { opacity: 0.5; cursor: default; }
+  input[type=text], input[type=search], input[type=password], input[type=number], textarea { min-height: 38px; padding: 7px 12px; border-radius: 12px; border: 1px solid rgba(30,47,42,0.14); background: rgba(255,255,255,0.9); }
+  input:focus, textarea:focus { outline: none; border-color: var(--meadow); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-66); border-top: 0; white-space: nowrap; cursor: pointer; user-select: none; }
+  th.sorted::after { content: " ↓"; } th.sorted.asc::after { content: " ↑"; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: rgba(255,255,255,0.45); }
+  tr.row.is-open td { background: rgba(255,255,255,0.6); border-bottom: 0; }
+  td .name { font-weight: 600; }
+  td .sub { display: block; font-size: 12px; color: var(--ink-66); }
+  td.code { font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
+  td .ans { display: block; font-size: 12.5px; color: var(--ink-66); max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .src { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; background: rgba(30,47,42,0.08); }
+  .src.web { background: rgba(169,211,240,0.5); } .src.app { background: rgba(201,232,184,0.6); } .src.tally { background: rgba(240,200,214,0.6); } .src.import { background: rgba(228,216,236,0.7); }
+  .yes { color: var(--meadow); font-weight: 600; } .no { color: var(--ink-42); }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  tr.detail td { background: rgba(255,255,255,0.6); padding: 4px 10px 16px 44px; }
+  .dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 14px; max-width: 760px; font-size: 13.5px; }
+  .dl dt { color: var(--ink-66); } .dl dd { margin: 0; }
+  .dl textarea { width: 100%; min-height: 56px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 10px 28px rgba(30,47,42,0.25); max-width: min(92vw, 640px); z-index: 5; }
+  .login { max-width: 420px; margin: 12vh auto 0; padding: 28px; text-align: center; }
+  .login p { margin: 0 0 16px; color: var(--ink-66); }
+  .login form { display: flex; gap: 8px; } .login input { flex: 1; }
+  .panel { padding: 16px; margin-bottom: 12px; }
+  .panel h2 { margin: 0 0 6px; font-size: 15px; }
+  .panel textarea { width: 100%; min-height: 90px; }
+  .note { font-size: 13px; color: var(--ink-66); }
+  .tablewrap { overflow-x: auto; padding: 4px 4px 8px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { .hide-sm { display: none; } .dl { grid-template-columns: 1fr; } tr.detail td { padding-left: 12px; } }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="wrap">
+  <div class="head"><a class="brand" href="../"><img src="../assets/gem.webp" alt="">reliu</a><h1>Waitlist</h1><div class="stats" id="stats"></div></div>
+
+  <section class="glass login" id="login">
+    <h1 style="margin-bottom:6px">Waitlist</h1>
+    <p>Founder only.</p>
+    <form id="loginForm"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn" type="submit">Open</button></form>
+    <p id="loginErr" style="color:#B4475E;margin-top:10px" hidden></p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="glass bar">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="search" type="search" placeholder="Search name, email, answers">
+      <label class="note">Next <input id="nextN" type="number" value="10" min="1" max="100" style="width:58px;min-height:32px;padding:4px 8px"></label>
+      <button class="btn" id="inviteNext">Invite next</button>
+      <button class="btn quiet" id="inviteSel" disabled>Invite selected</button>
+      <button class="btn quiet" id="exportCsv">Export CSV</button>
+      <button class="btn quiet" id="toggleImport">Import</button>
+      <button class="btn quiet" id="refresh">Refresh</button>
+      <button class="btn quiet small" id="logout">Lock</button>
+    </div>
+
+    <section class="glass panel" id="importPanel" hidden>
+      <h2>Import people</h2>
+      <p class="note">One per line: <code>email</code> or <code>email, name</code>. People already on the list are skipped.</p>
+      <textarea id="importText" placeholder="jane@example.com, Jane&#10;sam@example.com"></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn" id="importGo">Add to the list</button><span class="note" id="importOut"></span></div>
+    </section>
+
+    <section class="glass tablewrap">
+      <table>
+        <thead><tr>
+          <th style="width:28px"><input type="checkbox" id="all" aria-label="Select all"></th>
+          <th data-sort="name">Person</th>
+          <th data-sort="created_at" class="sorted asc">Signed up</th>
+          <th data-sort="source" class="hide-sm">From</th>
+          <th class="hide-sm">Answers</th>
+          <th data-sort="code">Code</th>
+          <th>Sent</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note" id="empty" style="padding:14px" hidden>Nobody here.</p>
+    </section>
+    <p class="note" id="foot" style="margin-top:10px"></p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function () {
+  var FN = 'https://fwbiopbiudicbgddcmpn.supabase.co/functions/v1/waitlist-admin';
+  var APP_STORE = 'https://apps.apple.com/us/app/reliu/id6771586665';
+  var LABELS = { first_name: 'First name', last_name: 'Last name', age: 'Age range', matters: 'What matters most', goal: 'Number one goal', heard: 'How they heard', testing: 'Early testing', phone: 'Phone', newsletter: 'Newsletter' };
+  var token = ''; try { token = localStorage.getItem('reliu_admin_token') || ''; } catch (e) {}
+  var status = 'waiting', rows = [], selected = {}, open = {}, query = '', sortKey = 'created_at', sortAsc = true, counts = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg, ms) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, ms || 3200); }
+  function showLogin(msg) { $('login').hidden = false; $('app').hidden = true; var e = $('loginErr'); e.textContent = msg || ''; e.hidden = !msg; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function when(iso) { if (!iso) return ''; var d = new Date(iso); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  function ago(iso) { if (!iso) return ''; var s = (Date.now() - new Date(iso).getTime()) / 1000; if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; var d = Math.round(s / 86400); return d === 1 ? 'yesterday' : d + ' days ago'; }
+  function call(body) {
+    return fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-token': token }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.status === 401 || x.status === 429) { token = ''; try { localStorage.removeItem('reliu_admin_token'); } catch (e) {} showLogin(x.status === 429 ? 'Too many tries. Wait an hour.' : 'That password did not work.'); throw new Error('unauthorized'); }
+        if (x.status >= 400) throw new Error(x.j.message || x.j.error || ('error ' + x.status));
+        return x.j;
+      });
+  }
+  function draft(r) { var first = (r.name || '').split(' ')[0]; return (first ? 'Hi ' + first + ',' : 'Hi,') + '\n\nYour Reliu invite is ready. Your code is ' + r.code + '.\n\n1. Get Reliu on the App Store: ' + APP_STORE + '\n2. Open it and enter the code.\n\nThe code works once.\n\nRebecca'; }
+  function copy(text, what) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(what + ' copied.'); }, function () { window.prompt('Copy this:', text); }); }
+  function answersLine(a) { a = a || {}; var bits = []; if (a.age) bits.push(a.age); if (a.matters) bits.push(a.matters); if (a.heard) bits.push('via ' + a.heard.toLowerCase()); if (a.testing) bits.push(a.testing === 'Yes' ? 'will test' : 'no testing'); if (a.newsletter === 'Yes') bits.push('newsletter'); return bits.join(' · '); }
+  function visible() {
+    var q = query.trim().toLowerCase();
+    var list = rows.filter(function (r) { if (!q) return true; var hay = [r.email, r.name, r.code, r.note, r.source].concat(Object.keys(r.answers || {}).map(function (k) { return r.answers[k]; })).join(' ').toLowerCase(); return hay.indexOf(q) >= 0; });
+    list.sort(function (a, b) { var x = a[sortKey] || '', y = b[sortKey] || ''; if (sortKey === 'name') { x = (a.name || a.email).toLowerCase(); y = (b.name || b.email).toLowerCase(); } if (x < y) return sortAsc ? -1 : 1; if (x > y) return sortAsc ? 1 : -1; return 0; });
+    return list;
+  }
+  function render() {
+    var tabs = ['waiting', 'invited', 'joined', 'removed', 'all'];
+    $('tabs').innerHTML = tabs.map(function (t) { var n = t === 'all' ? null : counts[t]; return '<button class="chip ' + (t === status ? 'is-on' : '') + '" data-tab="' + t + '">' + t[0].toUpperCase() + t.slice(1) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('th[data-sort]'), function (th) { th.classList.toggle('sorted', th.getAttribute('data-sort') === sortKey); th.classList.toggle('asc', sortAsc); });
+    var list = visible();
+    $('rows').innerHTML = list.map(function (r) {
+      var sent = [];
+      if (r.status === 'invited' || r.status === 'joined') { sent.push(r.emailed_at ? '<span class="yes">email</span>' : '<span class="no">no email</span>'); sent.push(r.pushed_at ? '<span class="yes">push</span>' : (r.has_push ? '<span class="no">push failed</span>' : '<span class="no">no phone</span>')); }
+      else if (r.has_push) sent.push('<span class="yes">phone ready</span>');
+      var act = [];
+      if (r.status === 'waiting') act.push('<button class="btn small" data-act="invite" data-id="' + r.id + '">Invite</button>', '<button class="btn quiet small" data-act="remove" data-id="' + r.id + '">Remove</button>');
+      if (r.status === 'invited') act.push('<button class="btn quiet small" data-act="copycode" data-id="' + r.id + '">Copy code</button>', '<button class="btn quiet small" data-act="copydraft" data-id="' + r.id + '">Copy email</button>', '<button class="btn quiet small" data-act="resend" data-id="' + r.id + '">Resend</button>');
+      if (r.status === 'removed') act.push('<button class="btn quiet small" data-act="restore" data-id="' + r.id + '">Restore</button>');
+      var a = r.answers || {};
+      var main = '<tr class="row ' + (open[r.id] ? 'is-open' : '') + '" data-row="' + r.id + '">'
+        + '<td>' + (r.status === 'waiting' ? '<input type="checkbox" data-sel="' + r.id + '"' + (selected[r.id] ? ' checked' : '') + '>' : '') + '</td>'
+        + '<td><span class="name">' + esc(r.name || r.email) + '</span>' + (r.name ? '<span class="sub">' + esc(r.email) + '</span>' : '') + '</td>'
+        + '<td>' + when(r.created_at) + '<span class="sub">' + ago(r.created_at) + (r.invited_at ? ' · invited ' + when(r.invited_at) : '') + '</span></td>'
+        + '<td class="hide-sm"><span class="src ' + esc(r.source) + '">' + esc(r.source) + '</span></td>'
+        + '<td class="hide-sm"><span class="ans" title="' + esc(answersLine(a)) + '">' + esc(answersLine(a)) + '</span>' + (a.goal ? '<span class="sub">' + esc(a.goal) + '</span>' : '') + '</td>'
+        + '<td class="code">' + (r.code ? esc(r.code) : '') + '</td>'
+        + '<td>' + sent.join(' · ') + '</td>'
+        + '<td><div class="actions">' + act.join('') + '</div></td></tr>';
+      if (!open[r.id]) return main;
+      var dl = Object.keys(LABELS).map(function (k) { return a[k] ? '<dt>' + LABELS[k] + '</dt><dd>' + esc(a[k]) + '</dd>' : ''; }).join('');
+      var detail = '<tr class="detail"><td colspan="8"><dl class="dl">' + dl
+        + '<dt>Status</dt><dd>' + esc(r.status) + (r.joined_user_id ? ' (member)' : '') + '</dd>'
+        + '<dt>Note</dt><dd><textarea data-note="' + r.id + '" placeholder="A note to yourself">' + esc(r.note || '') + '</textarea><div style="margin-top:6px"><button class="btn quiet small" data-act="savenote" data-id="' + r.id + '">Save note</button></div></dd>'
+        + '</dl></td></tr>';
+      return main + detail;
+    }).join('');
+    $('empty').hidden = list.length > 0;
+    $('foot').textContent = list.length + ' of ' + rows.length + ' shown' + (query ? ' for "' + query + '"' : '') + '.';
+    $('inviteSel').disabled = !Object.keys(selected).some(function (k) { return selected[k]; });
+  }
+  function stats() {
+    var testing = rows.filter(function (r) { return (r.answers || {}).testing === 'Yes'; }).length;
+    var week = rows.filter(function (r) { return Date.now() - new Date(r.created_at).getTime() < 7 * 86400000; }).length;
+    $('stats').innerHTML = [['waiting', counts.waiting || 0], ['invited', counts.invited || 0], ['joined', counts.joined || 0], ['this week', week], ['will test', testing], ['newsletter', rows.filter(function (r) { return (r.answers || {}).newsletter === 'Yes'; }).length]].map(function (p) { return '<div class="stat"><b>' + p[1] + '</b><span>' + p[0] + '</span></div>'; }).join('');
+  }
+  function load() {
+    return call({ action: 'list', status: status, limit: 500 }).then(function (j) {
+      rows = j.rows || []; selected = {}; counts = j.counts || {};
+      sortAsc = status === 'waiting'; sortKey = 'created_at';
+      stats(); render();
+    }).catch(function (e) { if (e.message !== 'unauthorized') toast('Could not load: ' + e.message); });
+  }
+  function report(res) {
+    var n = res.length, em = res.filter(function (r) { return r.emailed; }).length, pu = res.filter(function (r) { return r.pushed; }).length;
+    toast('Invited ' + n + '. Emailed ' + em + (em === 0 && n ? ' (email sender not set up yet: use Copy email)' : '') + ', pushed ' + pu + '.', 6000);
+  }
+  function csv() {
+    var cols = ['email', 'name', 'status', 'source', 'created_at', 'invited_at', 'code', 'first_name', 'last_name', 'age', 'matters', 'goal', 'heard', 'testing', 'phone', 'newsletter', 'note'];
+    var lines = [cols.join(',')].concat(visible().map(function (r) { var a = r.answers || {}; return cols.map(function (c) { var v = c in LABELS ? a[c] : r[c]; v = v == null ? '' : String(v); return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }));
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv' }); var u = URL.createObjectURL(blob); var el = document.createElement('a'); el.href = u; el.download = 'reliu-waitlist-' + status + '.csv'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  }
+  $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); token = $('pw').value.trim(); if (!token) return; try { localStorage.setItem('reliu_admin_token', token); } catch (x) {} $('pw').value = ''; openApp(); });
+  function openApp() { $('login').hidden = true; $('app').hidden = false; load(); }
+  $('logout').addEventListener('click', function () { token = ''; try { localStorage.removeItem('reliu_admin_token'); } catch (e) {} showLogin(''); });
+  $('refresh').addEventListener('click', load);
+  $('exportCsv').addEventListener('click', csv);
+  $('search').addEventListener('input', function (e) { query = e.target.value; render(); });
+  $('toggleImport').addEventListener('click', function () { $('importPanel').hidden = !$('importPanel').hidden; });
+  $('importGo').addEventListener('click', function () {
+    var people = $('importText').value.split(/\r?\n/).map(function (l) { var p = l.split(/[,;\t]/); return { email: (p[0] || '').trim(), name: (p[1] || '').trim() }; }).filter(function (p) { return p.email; });
+    if (!people.length) return;
+    call({ action: 'import', people: people }).then(function (j) { $('importOut').textContent = 'Added ' + j.added + ', skipped ' + j.skipped + '.'; $('importText').value = ''; load(); }).catch(function (e) { toast('Import failed: ' + e.message); });
+  });
+  $('inviteNext').addEventListener('click', function () {
+    var n = Math.max(1, Math.min(100, Number($('nextN').value) || 10));
+    if (!window.confirm('Invite the next ' + n + ' people on the list, oldest first?')) return;
+    call({ action: 'invite', next: n }).then(function (j) { report(j.results || []); status = 'invited'; load(); }).catch(function (e) { toast('Failed: ' + e.message); });
+  });
+  $('inviteSel').addEventListener('click', function () {
+    var ids = Object.keys(selected).filter(function (k) { return selected[k]; });
+    if (!ids.length) return;
+    call({ action: 'invite', ids: ids }).then(function (j) { report(j.results || []); status = 'invited'; load(); }).catch(function (e) { toast('Failed: ' + e.message); });
+  });
+  $('all').addEventListener('change', function (e) { visible().forEach(function (r) { if (r.status === 'waiting') selected[r.id] = e.target.checked; }); render(); });
+  document.addEventListener('click', function (e) {
+    var th = e.target.closest('th[data-sort]'); if (th) { var k = th.getAttribute('data-sort'); if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = k !== 'created_at'; } render(); return; }
+    var t = e.target.closest('[data-tab]'); if (t) { status = t.getAttribute('data-tab'); load(); return; }
+    var b = e.target.closest('[data-act]');
+    if (b) {
+      var id = b.getAttribute('data-id'), act = b.getAttribute('data-act'), r = rows.filter(function (x) { return x.id === id; })[0];
+      if (act === 'copycode') return copy(r.code, 'Code');
+      if (act === 'copydraft') return copy(draft(r), 'Email draft');
+      if (act === 'invite') return call({ action: 'invite', ids: [id] }).then(function (j) { report(j.results || []); load(); }).catch(function (x) { toast('Failed: ' + x.message); });
+      if (act === 'resend') return call({ action: 'resend', id: id }).then(function (j) { report(j.results || []); load(); }).catch(function (x) { toast('Failed: ' + x.message); });
+      if (act === 'remove' || act === 'restore') return call({ action: act, id: id }).then(load).catch(function (x) { toast('Failed: ' + x.message); });
+      if (act === 'savenote') { var ta = document.querySelector('textarea[data-note="' + id + '"]'); return call({ action: 'note', id: id, note: ta ? ta.value : '' }).then(function () { toast('Note saved.'); r.note = ta ? ta.value : ''; }).catch(function (x) { toast('Failed: ' + x.message); }); }
+      return;
+    }
+    if (e.target.closest('input, textarea, button, a')) return;
+    var row = e.target.closest('tr.row'); if (row) { var rid = row.getAttribute('data-row'); open[rid] = !open[rid]; render(); }
+  });
+  document.addEventListener('change', function (e) { var s = e.target.getAttribute && e.target.getAttribute('data-sel'); if (s) { selected[s] = e.target.checked; $('inviteSel').disabled = !Object.keys(selected).some(function (k) { return selected[k]; }); } });
+  if (token) openApp(); else showLogin('');
+})();
+</script>
+</body>
+</html>
